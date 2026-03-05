@@ -1,0 +1,36 @@
+name: Build and save my Docker image to a regitry
+ 
+on:
+  push:
+    branches:
+      - main
+ 
+env:
+  REG_NAME: "acrinfofd22210.azurecr.io" # Nom du registy
+  IMAGE_NAME: "info210-retro-jackie:1.0" # Nom de votre image
+ 
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+ 
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+ 
+      - name: login registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REG_NAME }}
+          username: ${{secrets.USER_SECRET_JACKIE}}
+          password: ${{secrets.PASSWORD_SECRET_JACKIE}}
+ 
+      - name: Build docker image
+        run: |
+          docker build -t $REG_NAME/$IMAGE_NAME:${{ github.sha }} ./src/backend
+ 
+      - name: Push docker image
+        run: |
+          docker push $REG_NAME/$IMAGE_NAME:${{ github.sha }}
+ 
+ 
+ 

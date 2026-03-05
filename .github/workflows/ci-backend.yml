@@ -6,7 +6,7 @@ on:
       - main
  
 env:
-  REG_NAME: "acrinfofd22210.azurecr.io" # Nom du registy
+  REG_NAME: "acrinfofd22210.azurecr.io" # Nom du registy 
   IMAGE_NAME: "info210-retro-jackie:1.0" # Nom de votre image
  
 jobs:
